@@ -102,11 +102,13 @@ export default defineConfig({
 Immediately after scaffolding the React application using Vite, perform the following cleanup tasks to establish a clean starting point:
 
 ### 1. Remove Default Boilerplate Assets
+
 - Delete `src/App.css` (we will use Material UI CSS Baseline or styled components).
 - Delete `src/assets/react.svg`.
 - Empty the contents of `src/index.css` and use it only for root global style resets (e.g., margins, box-sizing).
 
 ### 2. Scaffold a Simple Hello World Layout (`src/App.tsx`)
+
 Replace `src/App.tsx` with a basic layout structure rendering a hello world message:
 
 ```tsx
@@ -116,7 +118,14 @@ import { Box, Typography, Container } from '@mui/material';
 export const App: React.FC = () => {
   return (
     <Container maxWidth="lg">
-      <Box sx={{ my: 4, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Box
+        sx={{
+          my: 4,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+        }}
+      >
         <Typography variant="h4" component="h1" gutterBottom>
           Hello World
         </Typography>
@@ -189,6 +198,39 @@ node_modules
 
 # MSW generated service worker
 src/mocks/mockServiceWorker.js
+```
+
+---
+
+## 6. Monorepo Root Version Control Exclusions (Root `.gitignore`)
+
+At the **monorepo root directory**, place a simplified global `.gitignore` file. Since each application and package manages its own build, coverage, and mock outputs locally, the root configuration only needs to filter global dependencies, logs, environments, and editor configurations:
+
+```text
+# Dependency folders
+node_modules/
+
+# Editor/System settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment configs
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 ```
 
 [Go back to Table of Contents](./spec.md)

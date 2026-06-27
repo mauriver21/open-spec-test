@@ -1,0 +1,11 @@
+{
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  },
+  "messages": {
+    "success": "Action completed successfully.",
+    "error": "An error occurred. Please try again."
+  }
+}

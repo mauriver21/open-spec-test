@@ -1,0 +1,11 @@
+{
+  "buttons": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar"
+  },
+  "messages": {
+    "success": "Acción completada con éxito.",
+    "error": "Ocurrió un error. Intente nuevamente."
+  }
+}
