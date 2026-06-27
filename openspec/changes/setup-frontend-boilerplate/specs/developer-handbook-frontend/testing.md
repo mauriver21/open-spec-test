@@ -22,7 +22,31 @@ import '@testing-library/jest-dom';
 
 ---
 
-## 2. Minimal Storybook Setup
+## 2. Integrating MSW with Vitest
+
+For tests that trigger API calls (e.g. Hooks, Repositories, or Components), configure MSW's Node server wrapper to intercept calls during test runs.
+
+### 1. Setup Test Setup File (`src/setupTests.ts`)
+Configure Vitest to start the mock server before tests run, reset request handlers between tests (critical for test isolation), and shutdown after all tests finish:
+
+```typescript
+import { beforeAll, afterEach, afterAll } from 'vitest';
+import { server } from '@/mocks/server';
+import '@testing-library/jest-dom';
+
+// Start server before all tests
+beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+
+// Reset handlers after each test (prevents test cross-contamination)
+afterEach(() => server.resetHandlers());
+
+// Clean up after all tests are done
+afterAll(() => server.close());
+```
+
+---
+
+## 3. Minimal Storybook Setup
 
 Storybook renders React components in isolation. All story files (`*.stories.tsx`) SHALL be colocated directly next to the UI component or function they target (e.g., `src/components/Button/index.stories.tsx`).
 

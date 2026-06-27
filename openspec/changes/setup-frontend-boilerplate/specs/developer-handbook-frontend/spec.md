@@ -8,6 +8,10 @@ For detailed guidelines and boilerplates, see:
 - [Component & Folder Conventions](./conventions.md)
 - [Testing & Storybook Setup](./testing.md)
 - [Redux State & Model Boilerplate (react-redux-use-model)](./state-management.md)
+- [Internationalization (i18n) Architecture & Boilerplate](./i18n.md)
+- [Routing Architecture (React Router Dom)](./routing.md)
+- [API Mocking (MSW) Architecture & Boilerplate](./mocks.md)
+- [Theme & Styling Conventions](./styling.md)
 
 ## ADDED Requirements
 
@@ -52,3 +56,38 @@ The application SHALL manage global state using Redux Toolkit combined with `rea
 #### Scenario: Verify store integration
 - **WHEN** configuring the Redux store
 - **THEN** it must include the `normalizedEntitiesState` reducer and ignore internal model actions during serializable checking.
+
+### Requirement: Multi-Language Translation & Dynamic Hydration
+The application SHALL support reactive internationalization using namespaced translation JSON catalogs, dynamically hydrated based on the Redux language state.
+
+#### Scenario: Verify reactive language rendering
+- **WHEN** the application language selection changes in the Redux store
+- **THEN** all wrap-components and text nodes reading translations must instantly update to render in the selected language
+
+### Requirement: Declarative Object-Based Routing
+The application SHALL define all routing paths and nested templates using an array of `RouteObject` records and wrap the hydration tree inside the `BrowserRouter` context.
+
+#### Scenario: Verify route matching
+- **WHEN** resolving application paths
+- **THEN** the React App component must dynamically render active routes using `useRoutes` within a `BrowserRouter` context provider
+
+### Requirement: API Request Intercepting & Local Mocking
+The application SHALL support in-browser network interception and stateful mocking using Mock Service Worker (MSW) in development environments.
+
+#### Scenario: Verify MSW interception
+- **WHEN** running the application in a development environment and an API request is made
+- **THEN** it must be intercepted and handled by registered MSW handlers using in-memory datasets
+
+### Requirement: Theme-Driven Styling & Color Palette Constraint
+Component styles SHALL exclusively use the design tokens and colors defined in the active Material UI theme palette. Hardcoding raw hex color codes, RGB/RGBA strings, or HSL literals inside React components is forbidden.
+
+#### Scenario: Verify lack of raw hex colors
+- **WHEN** components are styled or linted
+- **THEN** they must access color properties through the MUI theme object (e.g., `theme.palette.primary.main`)
+
+### Requirement: Multi-Theme & Reactive Mode Support
+The application SHALL support multiple independent themes (e.g., default, ocean), each containing fully compiled light and dark modes, reactive to the global Redux theme state.
+
+#### Scenario: Toggle light/dark mode and switch themes
+- **WHEN** user changes the active theme name or mode in Redux
+- **THEN** the `ThemeProvider` must instantly apply the corresponding compiled theme configuration
