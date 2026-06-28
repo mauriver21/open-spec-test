@@ -13,6 +13,7 @@ src/
 ├── hocs/              # High-order components (camelCase starting with with)
 ├── hooks/             # Custom React hooks (camelCase starting with use)
 ├── i18n/              # Localization files and translation setup
+├── interfaces/        # Shared global TypeScript types and interfaces (one per file)
 ├── layouts/           # Page structural wrappers (e.g. Auth, Dashboard layouts)
 ├── mocks/             # Mock Service Worker (MSW) setup for API mocking in development
 ├── models/            # React-redux-use-model state bindings and business entities
@@ -39,5 +40,15 @@ src/
 | **Networking & Comms** | `axios`, `socket.io-client` | HTTP client and real-time socket events |
 | **Mocking & Development** | `msw`, `storybook` | Local mock APIs for isolated UI building |
 | **Quality & Checking** | `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`, `eslint` | Testing runner, DOM assertions, and linter |
+
+---
+
+## 3. General Types and Interfaces Conventions
+
+To ensure clean and modular code separation, follow these rules:
+
+1. **Shared/Global Types**: All data models, API responses, or other shared TypeScript types and interfaces MUST reside inside the `src/interfaces/` directory.
+2. **Single-File Principle**: Each file in the `src/interfaces/` directory MUST contain only a single type or interface declaration (e.g. `src/interfaces/User.ts`, `src/interfaces/Item.ts`). Do not combine multiple unrelated types into a single utility types file.
+3. **Component-Specific Types**: Props and configurations specific to a single component (e.g. `ButtonProps`, `CardProps`) MUST remain inside that component's file. Do not move component-specific props to the `src/interfaces/` folder.
 
 [Go back to Table of Contents](./spec.md)

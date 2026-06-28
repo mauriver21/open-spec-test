@@ -78,10 +78,20 @@ const config: StorybookConfig = {
 export default config;
 ```
 
-#### `.storybook/preview.ts`
+#### `.storybook/preview.tsx`
 
-```typescript
+To support reactive multi-theme selection and language rendering inside Storybook, define custom toolbar selector elements and configure a dynamic Redux store decorator:
+
+```tsx
+import React from 'react';
 import type { Preview } from '@storybook/react';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+import { BrowserRouter } from 'react-router-dom';
+import { ThemeProvider } from '../src/components/ThemeProvider';
+import { I18nProvider } from '../src/components/I18nProvider';
+import { normalizedEntitiesState } from 'react-redux-use-model';
+import * as resources from '../src/i18n/translations';
 
 const preview: Preview = {
   parameters: {
@@ -92,6 +102,65 @@ const preview: Preview = {
       },
     },
   },
+  globalTypes: {
+    theme: {
+      name: 'Theme',
+      description: 'Global theme for components',
+      defaultValue: 'default',
+      toolbar: {
+        icon: 'paintbrush',
+        items: [
+          { value: 'default', title: 'Default Blue' },
+          { value: 'ocean', title: 'Ocean Teal' },
+          { value: 'sunset', title: 'Sunset Orange' },
+        ],
+        showName: true,
+      },
+    },
+    mode: {
+      name: 'Mode',
+      description: 'Global color mode for components',
+      defaultValue: 'light',
+      toolbar: {
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light Mode' },
+          { value: 'dark', title: 'Dark Mode' },
+        ],
+        showName: true,
+      },
+    },
+  },
+  decorators: [
+    (Story, context) => {
+      const activeTheme = context.globals.theme || 'default';
+      const activeMode = context.globals.mode || 'light';
+
+      // Re-create the Redux store dynamically reading active toolbar options
+      const store = configureStore({
+        reducer: {
+          normalizedEntitiesState,
+          appState: () => ({
+            selectedLang: 'en',
+            theme: activeTheme,
+            mode: activeMode,
+          }),
+        },
+      });
+
+      return (
+        <Provider store={store}>
+          <I18nProvider resources={resources}>
+            <ThemeProvider>
+              <BrowserRouter>
+                <Story />
+              </BrowserRouter>
+            </ThemeProvider>
+          </I18nProvider>
+        </Provider>
+      );
+    },
+  ],
 };
 
 export default preview;

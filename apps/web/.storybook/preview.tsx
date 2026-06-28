@@ -4,14 +4,9 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from '../src/components/ThemeProvider';
+import { I18nProvider } from '../src/components/I18nProvider';
 import { normalizedEntitiesState } from 'react-redux-use-model';
-
-const mockStore = configureStore({
-  reducer: {
-    normalizedEntitiesState,
-    appState: (state = { selectedLang: 'en', theme: 'default', mode: 'light' }) => state,
-  },
-});
+import * as resources from '../src/i18n/translations';
 
 const preview: Preview = {
   parameters: {
@@ -25,16 +20,63 @@ const preview: Preview = {
       test: 'todo',
     },
   },
+  globalTypes: {
+    theme: {
+      name: 'Theme',
+      description: 'Global theme for components',
+      defaultValue: 'default',
+      toolbar: {
+        icon: 'paintbrush',
+        items: [
+          { value: 'default', title: 'Default Blue' },
+          { value: 'ocean', title: 'Ocean Teal' },
+          { value: 'sunset', title: 'Sunset Orange' },
+        ],
+        showName: true,
+      },
+    },
+    mode: {
+      name: 'Mode',
+      description: 'Global color mode for components',
+      defaultValue: 'light',
+      toolbar: {
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light Mode' },
+          { value: 'dark', title: 'Dark Mode' },
+        ],
+        showName: true,
+      },
+    },
+  },
   decorators: [
-    (Story) => (
-      <Provider store={mockStore}>
-        <ThemeProvider>
-          <BrowserRouter>
-            <Story />
-          </BrowserRouter>
-        </ThemeProvider>
-      </Provider>
-    ),
+    (Story, context) => {
+      const activeTheme = (context.globals.theme || 'default') as 'default' | 'ocean' | 'sunset';
+      const activeMode = (context.globals.mode || 'light') as 'light' | 'dark';
+
+      const store = configureStore({
+        reducer: {
+          normalizedEntitiesState,
+          appState: () => ({
+            selectedLang: 'en',
+            theme: activeTheme,
+            mode: activeMode,
+          }),
+        },
+      });
+
+      return (
+        <Provider store={store}>
+          <I18nProvider resources={resources}>
+            <ThemeProvider>
+              <BrowserRouter>
+                <Story />
+              </BrowserRouter>
+            </ThemeProvider>
+          </I18nProvider>
+        </Provider>
+      );
+    },
   ],
 };
 
