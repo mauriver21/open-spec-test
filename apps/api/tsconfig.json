@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist",
+    "rootDir": "./",
+    "baseUrl": "./",
+    "paths": {
+      "@/config": ["src/config"],
+      "@/constants/*": ["src/constants/*"],
+      "@/controllers/*": ["src/controllers/*"],
+      "@/db": ["src/db"],
+      "@/db/*": ["src/db/*"],
+      "@/middlewares/*": ["src/middlewares/*"],
+      "@/models/*": ["src/models/*"],
+      "@/repositories/*": ["src/repositories/*"],
+      "@/routes": ["src/routes"],
+      "@/schemas/*": ["src/db/schema/*"],
+      "@/singleton": ["src/singleton"],
+      "@/validators/*": ["src/validators/*"],
+      "@/utils/*": ["src/utils/*"]
+    }
+  },
+  "include": ["src/**/*", "scripts/**/*"],
+  "exclude": ["node_modules"]
+}

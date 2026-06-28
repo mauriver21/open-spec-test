@@ -187,4 +187,37 @@ export const App: React.FC = () => {
 };
 ```
 
+---
+
+## 5. Advanced Theme Customization (MUI Component Overrides)
+
+To create high-fidelity themes that override default MUI component aesthetics (like border radius, shadows, typography capitalization, alerts, etc.), use the `components` override section within the MUI `createTheme` function.
+
+```typescript
+import { createTheme } from '@mui/material/styles';
+
+export const customTheme = createTheme({
+  palette: customPalette,
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          textTransform: 'none', // Disable forced uppercase
+          borderRadius: 4,      // Rounded Fluent-style corners
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: 8,
+          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
+        },
+      },
+    },
+  },
+});
+```
+This keeps visual overrides cleanly encapsulated inside theme configuration files instead of cluttering component JSX with custom inline rules.
+
 [Go back to Table of Contents](./spec.md)
