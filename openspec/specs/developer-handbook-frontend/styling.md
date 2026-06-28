@@ -39,6 +39,10 @@ src/assets/
     │   ├── light.ts        # Windows 11 light palette tokens
     │   ├── dark.ts         # Windows 11 dark palette tokens
     │   └── index.ts        # Compiles Windows 11 theme
+    ├── tahoe/
+    │   ├── light.ts        # macOS Tahoe light palette tokens
+    │   ├── dark.ts         # macOS Tahoe dark palette tokens
+    │   └── index.ts        # Compiles macOS Tahoe theme
     └── index.ts            # Aggregates and exports all themes
 ```
 
@@ -104,9 +108,10 @@ import { defaultLightTheme, defaultDarkTheme } from './default';
 import { oceanLightTheme, oceanDarkTheme } from './ocean';
 import { sunsetLightTheme, sunsetDarkTheme } from './sunset';
 import { win11LightTheme, win11DarkTheme } from './win11';
+import { tahoeLightTheme, tahoeDarkTheme } from './tahoe';
 import { Theme } from '@mui/material/styles';
 
-export type ThemeType = 'default' | 'ocean' | 'sunset' | 'win11';
+export type ThemeType = 'default' | 'ocean' | 'sunset' | 'win11' | 'tahoe';
 export type ThemeMode = 'light' | 'dark';
 
 export const themes: Record<ThemeType, Record<ThemeMode, Theme>> = {
@@ -125,6 +130,10 @@ export const themes: Record<ThemeType, Record<ThemeMode, Theme>> = {
   win11: {
     light: win11LightTheme,
     dark: win11DarkTheme,
+  },
+  tahoe: {
+    light: tahoeLightTheme,
+    dark: tahoeDarkTheme,
   },
 };
 ```
@@ -219,5 +228,26 @@ export const customTheme = createTheme({
 });
 ```
 This keeps visual overrides cleanly encapsulated inside theme configuration files instead of cluttering component JSX with custom inline rules.
+
+For macOS Tahoe styling, configure the overrides to support custom rounded corners (12px), smooth active scaling/opacity transitions, and translucent glassmorphism backdrop filters:
+
+```typescript
+export const tahoeTheme = createTheme({
+  palette: tahoePalette,
+  components: {
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: 12,
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          backgroundColor: 'rgba(255, 255, 255, 0.65)',
+          border: '1px solid rgba(0, 0, 0, 0.08)',
+        },
+      },
+    },
+  },
+});
+```
 
 [Go back to Table of Contents](./spec.md)

@@ -32,6 +32,7 @@ const preview: Preview = {
           { value: 'ocean', title: 'Ocean Teal' },
           { value: 'sunset', title: 'Sunset Orange' },
           { value: 'win11', title: 'Windows 11' },
+          { value: 'tahoe', title: 'macOS Tahoe' },
         ],
       },
     },
@@ -53,7 +54,9 @@ const preview: Preview = {
       const activeTheme = (context.globals.theme || 'default') as
         | 'default'
         | 'ocean'
-        | 'sunset';
+        | 'sunset'
+        | 'win11'
+        | 'tahoe';
       const activeMode = (context.globals.mode || 'light') as 'light' | 'dark';
 
       const store = configureStore({

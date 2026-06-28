@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ThemeProvider } from './index';
 import { useTheme } from '@mui/material/styles';
+import { useSelector } from 'react-redux';
 import {
   Box,
   Button,
@@ -51,12 +52,12 @@ const meta: Meta<typeof ThemeProvider> = {
 export default meta;
 type Story = StoryObj<typeof ThemeProvider>;
 
-export const ThemeShowcase: Story = {
+export const BasicShowcase: Story = {
   render: () => {
     return (
       <Box sx={{ p: 4, maxWidth: 800, mx: 'auto' }}>
         <Typography variant="h3" component="h1" gutterBottom sx={{ fontWeight: 'bold' }}>
-          Theme Showcase
+          Basic Showcase
         </Typography>
         <Typography variant="subtitle1" color="text.secondary" gutterBottom>
           Preview how components adapt to the selected theme and mode.
@@ -176,26 +177,55 @@ export const ThemeShowcase: Story = {
   },
 };
 
-export const Win11Showcase: Story = {
+export const ExtendedShowcase: Story = {
   render: () => {
     const theme = useTheme();
     const isDark = theme.palette.mode === 'dark';
+    const activeTheme = useSelector((state: any) => state.appState?.theme || 'default');
+
+    const renderLogo = () => {
+      if (activeTheme === 'win11') {
+        return (
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px', width: 32, height: 32 }}>
+            <Box sx={{ bgcolor: '#0078d4' }} />
+            <Box sx={{ bgcolor: '#0078d4' }} />
+            <Box sx={{ bgcolor: '#0078d4' }} />
+            <Box sx={{ bgcolor: '#0078d4' }} />
+          </Box>
+        );
+      }
+      if (activeTheme === 'tahoe') {
+        return (
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32 }}>
+            <Box sx={{
+              width: 24,
+              height: 24,
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #007aff, #0a84ff)',
+            }} />
+          </Box>
+        );
+      }
+      return (
+        <Box sx={{ fontSize: '1.5rem', lineHeight: 1 }}>🎨</Box>
+      );
+    };
+
+    const themeNameLabel = 
+      activeTheme === 'win11' ? 'Windows 11' :
+      activeTheme === 'tahoe' ? 'macOS Tahoe' :
+      activeTheme === 'ocean' ? 'Ocean Teal' :
+      activeTheme === 'sunset' ? 'Sunset Orange' : 'Default Blue';
 
     return (
       <Box sx={{ p: 4, bgcolor: 'background.default', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        {/* Header section with Windows 11 logo */}
+        {/* Header section with theme logo */}
         <Box sx={{ width: '100%', maxWidth: 1400, mb: 4 }}>
           <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-            {/* Windows 11 Logo (4 squares) */}
-            <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px', width: 32, height: 32 }}>
-              <Box sx={{ bgcolor: '#0078d4' }} />
-              <Box sx={{ bgcolor: '#0078d4' }} />
-              <Box sx={{ bgcolor: '#0078d4' }} />
-              <Box sx={{ bgcolor: '#0078d4' }} />
-            </Box>
+            {renderLogo()}
             <Stack spacing={0.5}>
-              <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: 'Segoe UI, -apple-system, Roboto, sans-serif', letterSpacing: '-0.01em' }}>
-                Windows 11 UI Theme ({isDark ? 'Dark' : 'Light'})
+              <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif', letterSpacing: '-0.01em' }}>
+                {themeNameLabel} Theme ({isDark ? 'Dark' : 'Light'})
               </Typography>
               <Typography variant="body2" color="text.secondary">
                 Comprehensive UI Component Showcase
