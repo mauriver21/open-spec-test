@@ -8,5 +8,19 @@
     "success": "Acción completada con éxito.",
     "error": "Ocurrió un error. Intente nuevamente."
   },
-  "welcome": "Bienvenido a la aplicación OpenSpecs"
+  "welcome": "Bienvenido a la aplicación OpenSpecs",
+  "themeSelector": {
+    "title": "Personalizador de Tema",
+    "themeLabel": "Seleccionar Tema",
+    "modeLabel": "Alternar Modo Claro/Oscuro",
+    "themes": {
+      "default": "Azul por Defecto",
+      "ocean": "Azul Océano",
+      "sunset": "Naranja Atardecer"
+    },
+    "modes": {
+      "light": "Modo Claro",
+      "dark": "Modo Oscuro"
+    }
+  }
 }

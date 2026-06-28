@@ -31,6 +31,10 @@ src/assets/
     │   ├── light.ts        # Ocean theme light palette tokens
     │   ├── dark.ts         # Ocean theme dark palette tokens
     │   └── index.ts        # Compiles ocean theme
+    ├── sunset/
+    │   ├── light.ts        # Sunset theme light palette tokens
+    │   ├── dark.ts         # Sunset theme dark palette tokens
+    │   └── index.ts        # Compiles sunset theme
     └── index.ts            # Aggregates and exports all themes
 ```
 
@@ -93,10 +97,11 @@ export const defaultDarkTheme = createTheme({
 ### 3. Global Themes Aggregator (`src/assets/themes/index.ts`)
 ```typescript
 import { defaultLightTheme, defaultDarkTheme } from './default';
-import { oceanLightTheme, oceanDarkTheme } from './ocean'; // Assume matching ocean setup
+import { oceanLightTheme, oceanDarkTheme } from './ocean';
+import { sunsetLightTheme, sunsetDarkTheme } from './sunset';
 import { Theme } from '@mui/material/styles';
 
-export type ThemeType = 'default' | 'ocean';
+export type ThemeType = 'default' | 'ocean' | 'sunset';
 export type ThemeMode = 'light' | 'dark';
 
 export const themes: Record<ThemeType, Record<ThemeMode, Theme>> = {
@@ -107,6 +112,10 @@ export const themes: Record<ThemeType, Record<ThemeMode, Theme>> = {
   ocean: {
     light: oceanLightTheme,
     dark: oceanDarkTheme,
+  },
+  sunset: {
+    light: sunsetLightTheme,
+    dark: sunsetDarkTheme,
   },
 };
 ```

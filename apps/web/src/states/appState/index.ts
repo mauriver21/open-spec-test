@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export interface AppState {
   selectedLang: string;
-  theme: 'default' | 'ocean';
+  theme: 'default' | 'ocean' | 'sunset';
   mode: 'light' | 'dark';
 }
 
@@ -19,7 +19,7 @@ const appSlice = createSlice({
     setSelectedLang(state, action: PayloadAction<string>) {
       state.selectedLang = action.payload;
     },
-    setTheme(state, action: PayloadAction<'default' | 'ocean'>) {
+    setTheme(state, action: PayloadAction<'default' | 'ocean' | 'sunset'>) {
       state.theme = action.payload;
     },
     setMode(state, action: PayloadAction<'light' | 'dark'>) {
