@@ -27,13 +27,26 @@ React App
 ```
 
 ### Key Principles
+
 1. **Stateful In-Memory Mocking**: Mock data is loaded into memory (simulating a lightweight database). Write requests (POST, PUT, DELETE) mutate this memory, allowing the frontend to experience realistic CRUD behavior.
 2. **Network Latency Simulation**: Mock handlers introduce synthetic delays (e.g. using `delay(200)`) to test loading animations, skeletons, and UI race conditions.
 3. **Parity with Backend Spec**: Request endpoints, search queries, and response payloads match production API specs exactly.
 
+## 1. Service Worker Initialization
+
+Before configuring MSW, the service worker file (`mockServiceWorker.js`) must be generated in the public directory of the application using the MSW CLI tool. This worker script is responsible for intercepting real HTTP traffic in the browser.
+
+Run the following command in the application's root directory:
+
+```bash
+npx msw init public --save
+```
+
+This places the worker script inside `public/` and links it to your `package.json` to keep it updated automatically with future MSW updates.
+
 ---
 
-## 1. Directory Layout
+## 2. Directory Layout
 
 All mock configurations, data, and request interceptors reside in the `src/mocks/` directory:
 
@@ -53,17 +66,22 @@ src/mocks/
 
 ---
 
-## 2. Mock Data Seed Boilerplate
+## 3. Mock Data Seed Boilerplate
 
 Define the mock datasets as mutable arrays or objects, allowing handlers to perform in-memory database updates.
 
 ### File: `src/mocks/data/items.ts`
+
 ```typescript
 import { Item } from '@/interfaces/Item';
 
 export let items: Item[] = [
   { id: '1', name: 'Item One', description: 'This is the first generic item.' },
-  { id: '2', name: 'Item Two', description: 'This is the second generic item.' },
+  {
+    id: '2',
+    name: 'Item Two',
+    description: 'This is the second generic item.',
+  },
 ];
 
 export const setItems = (updated: Item[]) => {
@@ -72,22 +90,28 @@ export const setItems = (updated: Item[]) => {
 ```
 
 ### File: `src/mocks/data/index.ts`
+
 ```typescript
 import { items, setItems } from './items';
 
 export const data = {
-  get items() { return items; },
-  set items(value) { setItems(value); },
+  get items() {
+    return items;
+  },
+  set items(value) {
+    setItems(value);
+  },
 };
 ```
 
 ---
 
-## 3. Request Handler Boilerplate
+## 4. Request Handler Boilerplate
 
 Handlers define the route path and request interceptor logic, simulating common database CRUD patterns.
 
 ### File: `src/mocks/handlers/itemHandler.ts`
+
 ```typescript
 import { HttpResponse, delay, http } from 'msw';
 import { BASE_LOCAL_URL } from '@/utils/axiosLocal';
@@ -97,14 +121,16 @@ import { Item } from '@/interfaces/Item';
 import { v4 as uuid } from 'uuid';
 
 export const itemHandler = [
-  
   // 1. GET List (With Pagination Support)
   http.get(`${BASE_LOCAL_URL}/items`, async ({ request }) => {
     const url = new URL(request.url);
     const size = Number(url.searchParams.get('_size') || 10);
     const page = Number(url.searchParams.get('_page') || 0);
 
-    const { content, totalPages } = paginateData(data.items, { limit: size, page });
+    const { content, totalPages } = paginateData(data.items, {
+      limit: size,
+      page,
+    });
 
     await delay(300); // Simulate network latency
 
@@ -130,7 +156,10 @@ export const itemHandler = [
     await delay(200);
 
     if (!item) {
-      return HttpResponse.json({ message: `Item with ID ${id} not found` }, { status: 404 });
+      return HttpResponse.json(
+        { message: `Item with ID ${id} not found` },
+        { status: 404 }
+      );
     }
     return HttpResponse.json(item, { status: 200 });
   }),
@@ -182,15 +211,17 @@ export const itemHandler = [
 ```
 
 ### File: `src/mocks/handlers/index.ts`
+
 ```typescript
 export * from './itemHandler';
 ```
 
 ---
 
-## 4. Worker & Server Configuration
+## 5. Worker & Server Configuration
 
 ### Browser Service Worker (`src/mocks/browser.ts`)
+
 The browser worker setup wraps handlers for runtime interception in the browser:
 
 ```typescript
@@ -201,6 +232,7 @@ export const worker = setupWorker(...Object.values(handlers).flat());
 ```
 
 ### Node Mock Server (`src/mocks/server.ts`)
+
 The mock server setup wraps the same handlers to run inside Node environment during Vitest tests:
 
 ```typescript
@@ -211,6 +243,7 @@ export const server = setupServer(...Object.values(handlers).flat());
 ```
 
 ### Bootstrapping in `main.tsx`
+
 Ensure worker execution only starts inside development/mock environments:
 
 ```typescript

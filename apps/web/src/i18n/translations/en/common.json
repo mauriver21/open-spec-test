@@ -7,5 +7,6 @@
   "messages": {
     "success": "Action completed successfully.",
     "error": "An error occurred. Please try again."
-  }
+  },
+  "welcome": "Welcome to the OpenSpecs App"
 }

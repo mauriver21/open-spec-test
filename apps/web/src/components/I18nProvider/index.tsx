@@ -1,24 +1,44 @@
-import React from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppModel } from '@/models/useAppModel';
-import { I18nProvider as BaseI18nProvider } from 'reactjs-ui-core';
-import { Resource } from 'i18next';
+import { I18nextProvider } from 'react-i18next';
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
 
 export interface I18nProviderProps {
   children?: React.ReactNode;
-  resources: Resource;
+  resources: any;
 }
 
-export const I18nProvider: React.FC<I18nProviderProps> = ({ children, resources }) => {
+export const I18nProvider: React.FC<I18nProviderProps> = ({
+  children,
+  resources,
+}) => {
   const appModel = useAppModel();
   const appState = useSelector(appModel.selectAppState);
 
-  return (
-    <BaseI18nProvider
-      language={appState.selectedLang}
-      resources={resources}
-    >
-      {children}
-    </BaseI18nProvider>
-  );
+  // Initialize the shared i18n instance directly with the translation resources
+  const i18nInstance = useMemo(() => {
+    i18n.use(initReactI18next).init({
+      resources,
+      lng: appState.selectedLang || 'en',
+      fallbackLng: 'en',
+      interpolation: {
+        escapeValue: false, // React already escapes values
+      },
+    });
+    return i18n;
+  }, []);
+
+  // Sync language selection from Redux store with the i18n instance
+  useEffect(() => {
+    if (
+      appState.selectedLang &&
+      i18nInstance.language !== appState.selectedLang
+    ) {
+      i18nInstance.changeLanguage(appState.selectedLang);
+    }
+  }, [appState.selectedLang, i18nInstance]);
+
+  return <I18nextProvider i18n={i18nInstance}>{children}</I18nextProvider>;
 };
