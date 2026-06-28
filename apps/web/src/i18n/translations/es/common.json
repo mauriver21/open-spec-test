@@ -16,7 +16,8 @@
     "themes": {
       "default": "Azul por Defecto",
       "ocean": "Azul Océano",
-      "sunset": "Naranja Atardecer"
+      "sunset": "Naranja Atardecer",
+      "win11": "Windows 11"
     },
     "modes": {
       "light": "Modo Claro",

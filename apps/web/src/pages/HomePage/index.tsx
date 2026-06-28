@@ -53,6 +53,7 @@ export const HomePage: React.FC = () => {
               <MenuItem value="default">{t('common:themeSelector.themes.default')}</MenuItem>
               <MenuItem value="ocean">{t('common:themeSelector.themes.ocean')}</MenuItem>
               <MenuItem value="sunset">{t('common:themeSelector.themes.sunset')}</MenuItem>
+              <MenuItem value="win11">{t('common:themeSelector.themes.win11')}</MenuItem>
             </Select>
           </FormControl>
 

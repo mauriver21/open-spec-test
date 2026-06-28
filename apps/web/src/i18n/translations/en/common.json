@@ -16,7 +16,8 @@
     "themes": {
       "default": "Default Blue",
       "ocean": "Ocean Teal",
-      "sunset": "Sunset Orange"
+      "sunset": "Sunset Orange",
+      "win11": "Windows 11"
     },
     "modes": {
       "light": "Light Mode",

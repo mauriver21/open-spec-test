@@ -31,8 +31,8 @@ const preview: Preview = {
           { value: 'default', title: 'Default Blue' },
           { value: 'ocean', title: 'Ocean Teal' },
           { value: 'sunset', title: 'Sunset Orange' },
+          { value: 'win11', title: 'Windows 11' },
         ],
-        showName: true,
       },
     },
     mode: {
@@ -45,13 +45,15 @@ const preview: Preview = {
           { value: 'light', title: 'Light Mode' },
           { value: 'dark', title: 'Dark Mode' },
         ],
-        showName: true,
       },
     },
   },
   decorators: [
     (Story, context) => {
-      const activeTheme = (context.globals.theme || 'default') as 'default' | 'ocean' | 'sunset';
+      const activeTheme = (context.globals.theme || 'default') as
+        | 'default'
+        | 'ocean'
+        | 'sunset';
       const activeMode = (context.globals.mode || 'light') as 'light' | 'dark';
 
       const store = configureStore({

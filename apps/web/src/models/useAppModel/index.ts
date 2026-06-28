@@ -11,7 +11,7 @@ export const useAppModel = () => {
     dispatch(setSelectedLang(lang));
   };
 
-  const changeTheme = (themeName: 'default' | 'ocean' | 'sunset') => {
+  const changeTheme = (themeName: 'default' | 'ocean' | 'sunset' | 'win11') => {
     dispatch(setTheme(themeName));
   };
 

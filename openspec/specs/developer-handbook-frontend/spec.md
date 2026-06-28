@@ -120,4 +120,12 @@ All general data model types and interfaces SHALL reside inside the `src/interfa
 - **WHEN** general types or component-specific types are inspected
 - **THEN** general types must reside in `src/interfaces/` (one file per type), while component-specific types must reside in the component files.
 
+### Requirement: Windows 11 Theme Selection
+The application SHALL support selecting the Windows 11 theme configuration (light and dark mode palette tokens) from the Theme Selector component.
+
+#### Scenario: Change active theme to win11
+- **WHEN** the user selects the Windows 11 theme option
+- **THEN** the active layout must render using the Windows 11 blue accent colors and mica-style backgrounds.
+
+
 
