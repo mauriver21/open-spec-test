@@ -65,11 +65,11 @@ The application SHALL support reactive internationalization using namespaced tra
 - **THEN** all wrap-components and text nodes reading translations must instantly update to render in the selected language
 
 ### Requirement: Declarative Object-Based Routing
-The application SHALL define all routing paths and nested templates using an array of `RouteObject` records and wrap the hydration tree inside the `BrowserRouter` context.
+The application SHALL define all routing paths and nested templates using an array of `RouteObject` records, setting `/` to render the `LoginPage` component and `/dashboard` to render the `DashboardPage` component, and wrap the hydration tree inside the `BrowserRouter` context.
 
 #### Scenario: Verify route matching
 - **WHEN** resolving application paths
-- **THEN** the React App component must dynamically render active routes using `useRoutes` within a `BrowserRouter` context provider
+- **THEN** the React App component must dynamically render active routes using `useRoutes` within a `BrowserRouter` context provider, showing the Login view at `/` and the Dashboard view at `/dashboard`
 
 ### Requirement: API Request Intercepting & Local Mocking
 The application SHALL support in-browser network interception and stateful mocking using Mock Service Worker (MSW) in development environments.

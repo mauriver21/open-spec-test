@@ -6,9 +6,5 @@ import { routes } from '@/routes';
 export const App: React.FC = () => {
   const element = useRoutes(routes);
 
-  return (
-    <ThemeProvider>
-      {element}
-    </ThemeProvider>
-  );
+  return <ThemeProvider>{element}</ThemeProvider>;
 };

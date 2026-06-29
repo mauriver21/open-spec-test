@@ -14,7 +14,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 
   const activeThemeName = appState.theme || 'default';
   const activeMode = appState.mode || 'light';
-  
+
   const currentTheme = themes[activeThemeName][activeMode];
 
   return (

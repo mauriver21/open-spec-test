@@ -23,5 +23,26 @@
       "light": "Modo Claro",
       "dark": "Modo Oscuro"
     }
+  },
+  "login": {
+    "brandName": "Ebolt",
+    "title": "Iniciar sesión con correo",
+    "subtitle": "Crea un nuevo documento para reunir tus palabras, datos y equipos. Gratis",
+    "emailPlaceholder": "Correo electrónico",
+    "passwordPlaceholder": "Contraseña",
+    "forgotPassword": "¿Olvidó su contraseña?",
+    "getStarted": "Comenzar",
+    "pleaseWait": "Por favor espere...",
+    "orSignInWith": "O iniciar sesión con",
+    "errors": {
+      "fillFields": "Por favor complete todos los campos",
+      "connectionFailed": "Error de conexión. Por favor intente de nuevo."
+    }
+  },
+  "dashboard": {
+    "title": "Tablero",
+    "welcomeUser": "¡Bienvenido de nuevo, {{email}}! Este es tu panel de control seguro.",
+    "welcomeDefault": "¡Bienvenido de nuevo, Usuario! Este es tu panel de control seguro.",
+    "logout": "Cerrar sesión"
   }
 }

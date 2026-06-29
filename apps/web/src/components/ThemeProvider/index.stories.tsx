@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeProvider } from './index';
+import { RootState } from '@/states';
 import { useTheme } from '@mui/material/styles';
 import { useSelector } from 'react-redux';
 import {
@@ -56,7 +57,12 @@ export const BasicShowcase: Story = {
   render: () => {
     return (
       <Box sx={{ p: 4, maxWidth: 800, mx: 'auto' }}>
-        <Typography variant="h3" component="h1" gutterBottom sx={{ fontWeight: 'bold' }}>
+        <Typography
+          variant="h3"
+          component="h1"
+          gutterBottom
+          sx={{ fontWeight: 'bold' }}
+        >
           Basic Showcase
         </Typography>
         <Typography variant="subtitle1" color="text.secondary" gutterBottom>
@@ -75,7 +81,8 @@ export const BasicShowcase: Story = {
             <Typography variant="h5">Heading 5</Typography>
             <Typography variant="h6">Heading 6</Typography>
             <Typography variant="body1">
-              Body 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id lorem id ligula vulputate sodales.
+              Body 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Vestibulum id lorem id ligula vulputate sodales.
             </Typography>
             <Typography variant="body2" color="text.secondary">
               Body 2 (Secondary): Supporting text that has lower visual weight.
@@ -91,7 +98,12 @@ export const BasicShowcase: Story = {
           <Typography variant="h5" sx={{ mb: 2, fontWeight: 'bold' }}>
             2. Buttons
           </Typography>
-          <Stack direction="row" spacing={2} useFlexGap sx={{ gap: 2, flexWrap: 'wrap' }}>
+          <Stack
+            direction="row"
+            spacing={2}
+            useFlexGap
+            sx={{ gap: 2, flexWrap: 'wrap' }}
+          >
             <Button variant="contained" color="primary">
               Primary Contained
             </Button>
@@ -147,16 +159,28 @@ export const BasicShowcase: Story = {
             4. Form Controls
           </Typography>
           <Stack spacing={3} sx={{ maxWidth: 400 }}>
-            <TextField label="Standard Input" variant="outlined" defaultValue="Hello World" fullWidth />
+            <TextField
+              label="Standard Input"
+              variant="outlined"
+              defaultValue="Hello World"
+              fullWidth
+            />
             <FormControl fullWidth>
               <InputLabel id="showcase-select-label">Select Option</InputLabel>
-              <Select labelId="showcase-select-label" value={10} label="Select Option">
+              <Select
+                labelId="showcase-select-label"
+                value={10}
+                label="Select Option"
+              >
                 <MenuItem value={10}>Ten</MenuItem>
                 <MenuItem value={20}>Twenty</MenuItem>
                 <MenuItem value={30}>Thirty</MenuItem>
               </Select>
             </FormControl>
-            <FormControlLabel control={<Checkbox defaultChecked color="primary" />} label="Remember me" />
+            <FormControlLabel
+              control={<Checkbox defaultChecked color="primary" />}
+              label="Remember me"
+            />
           </Stack>
         </Box>
 
@@ -166,10 +190,16 @@ export const BasicShowcase: Story = {
             5. Alerts & Feedback
           </Typography>
           <Stack spacing={2}>
-            <Alert severity="success">This is a success alert — check it out!</Alert>
+            <Alert severity="success">
+              This is a success alert — check it out!
+            </Alert>
             <Alert severity="info">This is an info alert — check it out!</Alert>
-            <Alert severity="warning">This is a warning alert — check it out!</Alert>
-            <Alert severity="error">This is an error alert — check it out!</Alert>
+            <Alert severity="warning">
+              This is a warning alert — check it out!
+            </Alert>
+            <Alert severity="error">
+              This is an error alert — check it out!
+            </Alert>
           </Stack>
         </Box>
       </Box>
@@ -181,12 +211,22 @@ export const ExtendedShowcase: Story = {
   render: () => {
     const theme = useTheme();
     const isDark = theme.palette.mode === 'dark';
-    const activeTheme = useSelector((state: any) => state.appState?.theme || 'default');
+    const activeTheme = useSelector(
+      (state: RootState) => state.appState?.theme || 'default'
+    );
 
     const renderLogo = () => {
       if (activeTheme === 'win11') {
         return (
-          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px', width: 32, height: 32 }}>
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '2px',
+              width: 32,
+              height: 32,
+            }}
+          >
             <Box sx={{ bgcolor: '#0078d4' }} />
             <Box sx={{ bgcolor: '#0078d4' }} />
             <Box sx={{ bgcolor: '#0078d4' }} />
@@ -196,35 +236,65 @@ export const ExtendedShowcase: Story = {
       }
       if (activeTheme === 'tahoe') {
         return (
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32 }}>
-            <Box sx={{
-              width: 24,
-              height: 24,
-              borderRadius: '50%',
-              background: 'linear-gradient(135deg, #007aff, #0a84ff)',
-            }} />
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 32,
+              height: 32,
+            }}
+          >
+            <Box
+              sx={{
+                width: 24,
+                height: 24,
+                borderRadius: '50%',
+                background: 'linear-gradient(135deg, #007aff, #0a84ff)',
+              }}
+            />
           </Box>
         );
       }
-      return (
-        <Box sx={{ fontSize: '1.5rem', lineHeight: 1 }}>🎨</Box>
-      );
+      return <Box sx={{ fontSize: '1.5rem', lineHeight: 1 }}>🎨</Box>;
     };
 
-    const themeNameLabel = 
-      activeTheme === 'win11' ? 'Windows 11' :
-      activeTheme === 'tahoe' ? 'macOS Tahoe' :
-      activeTheme === 'ocean' ? 'Ocean Teal' :
-      activeTheme === 'sunset' ? 'Sunset Orange' : 'Default Blue';
+    const themeNameLabel =
+      activeTheme === 'win11'
+        ? 'Windows 11'
+        : activeTheme === 'tahoe'
+          ? 'macOS Tahoe'
+          : activeTheme === 'ocean'
+            ? 'Ocean Teal'
+            : activeTheme === 'sunset'
+              ? 'Sunset Orange'
+              : 'Default Blue';
 
     return (
-      <Box sx={{ p: 4, bgcolor: 'background.default', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Box
+        sx={{
+          p: 4,
+          bgcolor: 'background.default',
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+        }}
+      >
         {/* Header section with theme logo */}
         <Box sx={{ width: '100%', maxWidth: 1400, mb: 4 }}>
           <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
             {renderLogo()}
             <Stack spacing={0.5}>
-              <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif', letterSpacing: '-0.01em' }}>
+              <Typography
+                variant="h4"
+                sx={{
+                  fontWeight: 700,
+                  fontFamily:
+                    '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif',
+                  letterSpacing: '-0.01em',
+                }}
+              >
                 {themeNameLabel} Theme ({isDark ? 'Dark' : 'Light'})
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -242,7 +312,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Buttons
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -252,41 +325,151 @@ export const ExtendedShowcase: Story = {
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
                   <Stack spacing={2.5}>
                     <Box>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Filled</Typography>
-                      <Stack direction="row" spacing={1} sx={{ gap: 1, flexWrap: 'wrap' }}>
-                        <Button variant="contained" color="primary" size="small">Primary</Button>
-                        <Button variant="contained" color="secondary" size="small">Secondary</Button>
-                        <Button variant="contained" color="success" size="small">Success</Button>
-                        <Button variant="contained" color="error" size="small">Danger</Button>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                      >
+                        Filled
+                      </Typography>
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{ gap: 1, flexWrap: 'wrap' }}
+                      >
+                        <Button
+                          variant="contained"
+                          color="primary"
+                          size="small"
+                        >
+                          Primary
+                        </Button>
+                        <Button
+                          variant="contained"
+                          color="secondary"
+                          size="small"
+                        >
+                          Secondary
+                        </Button>
+                        <Button
+                          variant="contained"
+                          color="success"
+                          size="small"
+                        >
+                          Success
+                        </Button>
+                        <Button variant="contained" color="error" size="small">
+                          Danger
+                        </Button>
                       </Stack>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Outline</Typography>
-                      <Stack direction="row" spacing={1} sx={{ gap: 1, flexWrap: 'wrap' }}>
-                        <Button variant="outlined" color="primary" size="small">Primary</Button>
-                        <Button variant="outlined" color="secondary" size="small">Secondary</Button>
-                        <Button variant="outlined" color="success" size="small">Success</Button>
-                        <Button variant="outlined" color="error" size="small">Danger</Button>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                      >
+                        Outline
+                      </Typography>
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{ gap: 1, flexWrap: 'wrap' }}
+                      >
+                        <Button variant="outlined" color="primary" size="small">
+                          Primary
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          color="secondary"
+                          size="small"
+                        >
+                          Secondary
+                        </Button>
+                        <Button variant="outlined" color="success" size="small">
+                          Success
+                        </Button>
+                        <Button variant="outlined" color="error" size="small">
+                          Danger
+                        </Button>
                       </Stack>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Text</Typography>
-                      <Stack direction="row" spacing={1} sx={{ gap: 1, flexWrap: 'wrap' }}>
-                        <Button variant="text" color="primary" size="small">Primary</Button>
-                        <Button variant="text" color="secondary" size="small">Secondary</Button>
-                        <Button variant="text" color="success" size="small">Success</Button>
-                        <Button variant="text" color="error" size="small">Danger</Button>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                      >
+                        Text
+                      </Typography>
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{ gap: 1, flexWrap: 'wrap' }}
+                      >
+                        <Button variant="text" color="primary" size="small">
+                          Primary
+                        </Button>
+                        <Button variant="text" color="secondary" size="small">
+                          Secondary
+                        </Button>
+                        <Button variant="text" color="success" size="small">
+                          Success
+                        </Button>
+                        <Button variant="text" color="error" size="small">
+                          Danger
+                        </Button>
                       </Stack>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Icon Buttons</Typography>
-                      <Stack direction="row" spacing={1} sx={{ gap: 1, flexWrap: 'wrap' }}>
-                        <Button variant="outlined" sx={{ minWidth: 36, height: 36, p: 0 }}>❤️</Button>
-                        <Button variant="outlined" sx={{ minWidth: 36, height: 36, p: 0 }}>✏️</Button>
-                        <Button variant="outlined" sx={{ minWidth: 36, height: 36, p: 0 }}>🗑️</Button>
-                        <Button variant="outlined" sx={{ minWidth: 36, height: 36, p: 0 }}>📥</Button>
-                        <Button variant="outlined" sx={{ minWidth: 36, height: 36, p: 0 }}>📤</Button>
-                        <Button variant="outlined" sx={{ minWidth: 36, height: 36, p: 0 }}>💬</Button>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                      >
+                        Icon Buttons
+                      </Typography>
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{ gap: 1, flexWrap: 'wrap' }}
+                      >
+                        <Button
+                          variant="outlined"
+                          sx={{ minWidth: 36, height: 36, p: 0 }}
+                        >
+                          ❤️
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          sx={{ minWidth: 36, height: 36, p: 0 }}
+                        >
+                          ✏️
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          sx={{ minWidth: 36, height: 36, p: 0 }}
+                        >
+                          🗑️
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          sx={{ minWidth: 36, height: 36, p: 0 }}
+                        >
+                          📥
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          sx={{ minWidth: 36, height: 36, p: 0 }}
+                        >
+                          📤
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          sx={{ minWidth: 36, height: 36, p: 0 }}
+                        >
+                          💬
+                        </Button>
                       </Stack>
                     </Box>
                   </Stack>
@@ -297,7 +480,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Toggle & Selection
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -308,29 +494,85 @@ export const ExtendedShowcase: Story = {
                   <Stack spacing={2.5}>
                     <Stack direction="row" spacing={4}>
                       <Box sx={{ flex: 1 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Checkbox</Typography>
-                        <FormControlLabel control={<Checkbox defaultChecked size="small" />} label="Checked" />
-                        <FormControlLabel control={<Checkbox size="small" />} label="Unchecked" sx={{ display: 'block', mt: 0.5 }} />
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                        >
+                          Checkbox
+                        </Typography>
+                        <FormControlLabel
+                          control={<Checkbox defaultChecked size="small" />}
+                          label="Checked"
+                        />
+                        <FormControlLabel
+                          control={<Checkbox size="small" />}
+                          label="Unchecked"
+                          sx={{ display: 'block', mt: 0.5 }}
+                        />
                       </Box>
                       <Box sx={{ flex: 1 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Radio Button</Typography>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                        >
+                          Radio Button
+                        </Typography>
                         <RadioGroup defaultValue="opt1">
-                          <FormControlLabel value="opt1" control={<Radio size="small" />} label="Option 1" />
-                          <FormControlLabel value="opt2" control={<Radio size="small" />} label="Option 2" sx={{ mt: 0.5 }} />
+                          <FormControlLabel
+                            value="opt1"
+                            control={<Radio size="small" />}
+                            label="Option 1"
+                          />
+                          <FormControlLabel
+                            value="opt2"
+                            control={<Radio size="small" />}
+                            label="Option 2"
+                            sx={{ mt: 0.5 }}
+                          />
                         </RadioGroup>
                       </Box>
                     </Stack>
                     <Stack direction="row" spacing={4}>
                       <Box sx={{ flex: 1 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Switch</Typography>
-                        <FormControlLabel control={<Switch defaultChecked size="small" />} label="On" />
-                        <FormControlLabel control={<Switch size="small" />} label="Off" sx={{ display: 'block', mt: 0.5 }} />
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                        >
+                          Switch
+                        </Typography>
+                        <FormControlLabel
+                          control={<Switch defaultChecked size="small" />}
+                          label="On"
+                        />
+                        <FormControlLabel
+                          control={<Switch size="small" />}
+                          label="Off"
+                          sx={{ display: 'block', mt: 0.5 }}
+                        />
                       </Box>
                       <Box sx={{ flex: 1 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Toggle Button</Typography>
-                        <ToggleButtonGroup value="left" exclusive size="small" sx={{ width: '100%' }}>
-                          <ToggleButton value="left" sx={{ flex: 1, py: 0.5 }}>Left</ToggleButton>
-                          <ToggleButton value="right" sx={{ flex: 1, py: 0.5 }}>Right</ToggleButton>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                        >
+                          Toggle Button
+                        </Typography>
+                        <ToggleButtonGroup
+                          value="left"
+                          exclusive
+                          size="small"
+                          sx={{ width: '100%' }}
+                        >
+                          <ToggleButton value="left" sx={{ flex: 1, py: 0.5 }}>
+                            Left
+                          </ToggleButton>
+                          <ToggleButton value="right" sx={{ flex: 1, py: 0.5 }}>
+                            Right
+                          </ToggleButton>
                         </ToggleButtonGroup>
                       </Box>
                     </Stack>
@@ -342,7 +584,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 2 }}>
                   <Box sx={{ px: 2, pt: 1, mb: 1.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Navigation
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -369,15 +614,26 @@ export const ExtendedShowcase: Story = {
                           gap: 1.5,
                         }}
                       >
-                        <Typography sx={{ fontSize: '1.1rem', display: 'flex', alignItems: 'center' }}>
+                        <Typography
+                          sx={{
+                            fontSize: '1.1rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                          }}
+                        >
                           {item.icon}
                         </Typography>
-                        <ListItemText 
+                        <ListItemText
                           primary={
-                            <Typography sx={{ fontSize: '0.875rem', fontWeight: item.selected ? 500 : 400 }}>
+                            <Typography
+                              sx={{
+                                fontSize: '0.875rem',
+                                fontWeight: item.selected ? 500 : 400,
+                              }}
+                            >
                               {item.text}
                             </Typography>
-                          } 
+                          }
                         />
                       </ListItemButton>
                     ))}
@@ -394,7 +650,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Text & Typography
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -403,20 +662,74 @@ export const ExtendedShowcase: Story = {
                   </Box>
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
                   <Stack spacing={1.5}>
-                    <Typography variant="h3" sx={{ fontWeight: 300, fontFamily: 'Segoe UI, -apple-system, Roboto, sans-serif' }}>Display Large</Typography>
-                    <Typography variant="h4" sx={{ fontWeight: 600, fontFamily: 'Segoe UI, -apple-system, Roboto, sans-serif' }}>Heading 1</Typography>
-                    <Typography variant="h5" sx={{ fontWeight: 500, fontFamily: 'Segoe UI, -apple-system, Roboto, sans-serif' }}>Heading 2</Typography>
-                    <Typography variant="h6" sx={{ fontWeight: 500, fontFamily: 'Segoe UI, -apple-system, Roboto, sans-serif' }}>Heading 3</Typography>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>Subtitle 1</Typography>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 500, color: 'text.secondary' }}>Subtitle 2</Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
-                      This is body text. Windows 11 uses Segoe UI Variable for a clean, modern, and highly legible reading experience.
+                    <Typography
+                      variant="h3"
+                      sx={{
+                        fontWeight: 300,
+                        fontFamily:
+                          'Segoe UI, -apple-system, Roboto, sans-serif',
+                      }}
+                    >
+                      Display Large
+                    </Typography>
+                    <Typography
+                      variant="h4"
+                      sx={{
+                        fontWeight: 600,
+                        fontFamily:
+                          'Segoe UI, -apple-system, Roboto, sans-serif',
+                      }}
+                    >
+                      Heading 1
+                    </Typography>
+                    <Typography
+                      variant="h5"
+                      sx={{
+                        fontWeight: 500,
+                        fontFamily:
+                          'Segoe UI, -apple-system, Roboto, sans-serif',
+                      }}
+                    >
+                      Heading 2
+                    </Typography>
+                    <Typography
+                      variant="h6"
+                      sx={{
+                        fontWeight: 500,
+                        fontFamily:
+                          'Segoe UI, -apple-system, Roboto, sans-serif',
+                      }}
+                    >
+                      Heading 3
+                    </Typography>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
+                      Subtitle 1
+                    </Typography>
+                    <Typography
+                      variant="subtitle2"
+                      sx={{ fontWeight: 500, color: 'text.secondary' }}
+                    >
+                      Subtitle 2
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ lineHeight: 1.6 }}
+                    >
+                      This is body text. Windows 11 uses Segoe UI Variable for a
+                      clean, modern, and highly legible reading experience.
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
                       This is caption text.
                     </Typography>
                     <Box sx={{ mt: 1 }}>
-                      <Link href="#" underline="hover" sx={{ fontSize: '0.875rem', fontWeight: 500 }}>Link text →</Link>
+                      <Link
+                        href="#"
+                        underline="hover"
+                        sx={{ fontSize: '0.875rem', fontWeight: 500 }}
+                      >
+                        Link text →
+                      </Link>
                     </Box>
                   </Stack>
                 </CardContent>
@@ -426,7 +739,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Breadcrumbs & Pagination
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -436,20 +752,73 @@ export const ExtendedShowcase: Story = {
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
                   <Stack spacing={3}>
                     <Breadcrumbs>
-                      <Link underline="hover" color="inherit" href="#" sx={{ fontSize: '0.875rem' }}>Home</Link>
-                      <Link underline="hover" color="inherit" href="#" sx={{ fontSize: '0.875rem' }}>Library</Link>
-                      <Link underline="hover" color="inherit" href="#" sx={{ fontSize: '0.875rem' }}>Documents</Link>
-                      <Typography color="text.primary" sx={{ fontSize: '0.875rem', fontWeight: 500 }}>File Name</Typography>
+                      <Link
+                        underline="hover"
+                        color="inherit"
+                        href="#"
+                        sx={{ fontSize: '0.875rem' }}
+                      >
+                        Home
+                      </Link>
+                      <Link
+                        underline="hover"
+                        color="inherit"
+                        href="#"
+                        sx={{ fontSize: '0.875rem' }}
+                      >
+                        Library
+                      </Link>
+                      <Link
+                        underline="hover"
+                        color="inherit"
+                        href="#"
+                        sx={{ fontSize: '0.875rem' }}
+                      >
+                        Documents
+                      </Link>
+                      <Typography
+                        color="text.primary"
+                        sx={{ fontSize: '0.875rem', fontWeight: 500 }}
+                      >
+                        File Name
+                      </Typography>
                     </Breadcrumbs>
 
-                    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 500 }}>Page Selection</Typography>
+                    <Stack
+                      direction="row"
+                      spacing={2}
+                      sx={{ alignItems: 'center' }}
+                    >
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ fontWeight: 500 }}
+                      >
+                        Page Selection
+                      </Typography>
                       <Pagination count={5} size="small" color="primary" />
                     </Stack>
 
                     <Box>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5, fontWeight: 500 }}>Tabs</Typography>
-                      <Tabs value={0} sx={{ minHeight: 36, '& .MuiTab-root': { py: 1, minHeight: 36, fontSize: '0.875rem', textTransform: 'none' } }}>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', mb: 1.5, fontWeight: 500 }}
+                      >
+                        Tabs
+                      </Typography>
+                      <Tabs
+                        value={0}
+                        sx={{
+                          minHeight: 36,
+                          '& .MuiTab-root': {
+                            py: 1,
+                            minHeight: 36,
+                            fontSize: '0.875rem',
+                            textTransform: 'none',
+                          },
+                        }}
+                      >
                         <Tab label="Overview" />
                         <Tab label="Details" />
                         <Tab label="Settings" />
@@ -464,7 +833,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 0 }}>
                   <Box sx={{ p: 3, pb: 2 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Data Table
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -476,24 +848,66 @@ export const ExtendedShowcase: Story = {
                     <Table size="small">
                       <TableBody>
                         <TableRow>
-                          <TableCell sx={{ fontWeight: 600, py: 1.5, px: 3 }}>Name</TableCell>
-                          <TableCell sx={{ fontWeight: 600, py: 1.5, px: 3 }}>Role</TableCell>
-                          <TableCell sx={{ fontWeight: 600, py: 1.5, px: 3 }}>Status</TableCell>
+                          <TableCell sx={{ fontWeight: 600, py: 1.5, px: 3 }}>
+                            Name
+                          </TableCell>
+                          <TableCell sx={{ fontWeight: 600, py: 1.5, px: 3 }}>
+                            Role
+                          </TableCell>
+                          <TableCell sx={{ fontWeight: 600, py: 1.5, px: 3 }}>
+                            Status
+                          </TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell sx={{ py: 1.5, px: 3 }}>Jane Cooper</TableCell>
-                          <TableCell sx={{ py: 1.5, px: 3 }}>Product Designer</TableCell>
-                          <TableCell sx={{ py: 1.5, px: 3 }}><Chip label="Active" color="success" size="small" variant="outlined" sx={{ borderRadius: 1 }} /></TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            Jane Cooper
+                          </TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            Product Designer
+                          </TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            <Chip
+                              label="Active"
+                              color="success"
+                              size="small"
+                              variant="outlined"
+                              sx={{ borderRadius: 1 }}
+                            />
+                          </TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell sx={{ py: 1.5, px: 3 }}>Cody Fisher</TableCell>
-                          <TableCell sx={{ py: 1.5, px: 3 }}>Frontend Developer</TableCell>
-                          <TableCell sx={{ py: 1.5, px: 3 }}><Chip label="Active" color="success" size="small" variant="outlined" sx={{ borderRadius: 1 }} /></TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            Cody Fisher
+                          </TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            Frontend Developer
+                          </TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            <Chip
+                              label="Active"
+                              color="success"
+                              size="small"
+                              variant="outlined"
+                              sx={{ borderRadius: 1 }}
+                            />
+                          </TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell sx={{ py: 1.5, px: 3 }}>Esther Howard</TableCell>
-                          <TableCell sx={{ py: 1.5, px: 3 }}>UX Researcher</TableCell>
-                          <TableCell sx={{ py: 1.5, px: 3 }}><Chip label="Away" color="warning" size="small" variant="outlined" sx={{ borderRadius: 1 }} /></TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            Esther Howard
+                          </TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            UX Researcher
+                          </TableCell>
+                          <TableCell sx={{ py: 1.5, px: 3 }}>
+                            <Chip
+                              label="Away"
+                              color="warning"
+                              size="small"
+                              variant="outlined"
+                              sx={{ borderRadius: 1 }}
+                            />
+                          </TableCell>
                         </TableRow>
                       </TableBody>
                     </Table>
@@ -505,7 +919,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Context Menu
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -513,14 +930,63 @@ export const ExtendedShowcase: Story = {
                     </Typography>
                   </Box>
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
-                  <Paper variant="outlined" sx={{ maxWidth: 220, borderRadius: 1.5, p: 0.5, bgcolor: 'background.paper', boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)' }}>
+                  <Paper
+                    variant="outlined"
+                    sx={{
+                      maxWidth: 220,
+                      borderRadius: 1.5,
+                      p: 0.5,
+                      bgcolor: 'background.paper',
+                      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)',
+                    }}
+                  >
                     <List disablePadding>
-                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}><ListItemText primary={<Typography sx={{ fontSize: '0.875rem' }}>🔍 View</Typography>} /></ListItemButton>
-                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}><ListItemText primary={<Typography sx={{ fontSize: '0.875rem' }}>🔀 Sort by</Typography>} /></ListItemButton>
-                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}><ListItemText primary={<Typography sx={{ fontSize: '0.875rem' }}>🔄 Refresh</Typography>} /></ListItemButton>
+                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}>
+                        <ListItemText
+                          primary={
+                            <Typography sx={{ fontSize: '0.875rem' }}>
+                              🔍 View
+                            </Typography>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}>
+                        <ListItemText
+                          primary={
+                            <Typography sx={{ fontSize: '0.875rem' }}>
+                              🔀 Sort by
+                            </Typography>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}>
+                        <ListItemText
+                          primary={
+                            <Typography sx={{ fontSize: '0.875rem' }}>
+                              🔄 Refresh
+                            </Typography>
+                          }
+                        />
+                      </ListItemButton>
                       <Divider sx={{ my: 0.5 }} />
-                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}><ListItemText primary={<Typography sx={{ fontSize: '0.875rem' }}>✨ New</Typography>} /></ListItemButton>
-                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}><ListItemText primary={<Typography sx={{ fontSize: '0.875rem' }}>⚙️ Properties</Typography>} /></ListItemButton>
+                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}>
+                        <ListItemText
+                          primary={
+                            <Typography sx={{ fontSize: '0.875rem' }}>
+                              ✨ New
+                            </Typography>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton sx={{ py: 0.75, borderRadius: 1 }}>
+                        <ListItemText
+                          primary={
+                            <Typography sx={{ fontSize: '0.875rem' }}>
+                              ⚙️ Properties
+                            </Typography>
+                          }
+                        />
+                      </ListItemButton>
                     </List>
                   </Paper>
                 </CardContent>
@@ -535,7 +1001,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Input Fields
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -544,11 +1013,40 @@ export const ExtendedShowcase: Story = {
                   </Box>
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
                   <Stack spacing={2.5}>
-                    <TextField label="Text Input" placeholder="Enter text here" size="small" fullWidth />
-                    <TextField label="Password" type="password" defaultValue="password123" size="small" fullWidth />
-                    <TextField label="Search" placeholder="Search something" size="small" fullWidth />
-                    <TextField label="Disabled Input" disabled defaultValue="Disabled text" size="small" fullWidth />
-                    <TextField label="Text Area" multiline rows={2.5} placeholder="Enter text here..." size="small" fullWidth />
+                    <TextField
+                      label="Text Input"
+                      placeholder="Enter text here"
+                      size="small"
+                      fullWidth
+                    />
+                    <TextField
+                      label="Password"
+                      type="password"
+                      defaultValue="password123"
+                      size="small"
+                      fullWidth
+                    />
+                    <TextField
+                      label="Search"
+                      placeholder="Search something"
+                      size="small"
+                      fullWidth
+                    />
+                    <TextField
+                      label="Disabled Input"
+                      disabled
+                      defaultValue="Disabled text"
+                      size="small"
+                      fullWidth
+                    />
+                    <TextField
+                      label="Text Area"
+                      multiline
+                      rows={2.5}
+                      placeholder="Enter text here..."
+                      size="small"
+                      fullWidth
+                    />
                   </Stack>
                 </CardContent>
               </Card>
@@ -557,7 +1055,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Alerts
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -566,10 +1067,18 @@ export const ExtendedShowcase: Story = {
                   </Box>
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
                   <Stack spacing={2}>
-                    <Alert severity="info" variant="outlined">Information: This is an informational alert.</Alert>
-                    <Alert severity="success" variant="outlined">Success: Your changes were saved successfully.</Alert>
-                    <Alert severity="warning" variant="outlined">Warning: Please review the information.</Alert>
-                    <Alert severity="error" variant="outlined">Error: Something went wrong.</Alert>
+                    <Alert severity="info" variant="outlined">
+                      Information: This is an informational alert.
+                    </Alert>
+                    <Alert severity="success" variant="outlined">
+                      Success: Your changes were saved successfully.
+                    </Alert>
+                    <Alert severity="warning" variant="outlined">
+                      Warning: Please review the information.
+                    </Alert>
+                    <Alert severity="error" variant="outlined">
+                      Error: Something went wrong.
+                    </Alert>
                   </Stack>
                 </CardContent>
               </Card>
@@ -578,7 +1087,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Progress
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -588,19 +1100,59 @@ export const ExtendedShowcase: Story = {
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
                   <Stack spacing={3}>
                     <Box>
-                      <Stack direction="row" sx={{ mb: 1, justifyContent: 'space-between' }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 500 }}>Linear Progress</Typography>
-                        <Typography variant="caption" color="text.secondary" sx={{ ml: 'auto', fontWeight: 500 }}>65%</Typography>
+                      <Stack
+                        direction="row"
+                        sx={{ mb: 1, justifyContent: 'space-between' }}
+                      >
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ fontWeight: 500 }}
+                        >
+                          Linear Progress
+                        </Typography>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ ml: 'auto', fontWeight: 500 }}
+                        >
+                          65%
+                        </Typography>
                       </Stack>
-                      <LinearProgress variant="determinate" value={65} sx={{ height: 4, borderRadius: 2 }} />
+                      <LinearProgress
+                        variant="determinate"
+                        value={65}
+                        sx={{ height: 4, borderRadius: 2 }}
+                      />
                     </Box>
-                    <Stack direction="row" spacing={4} sx={{ alignItems: 'center' }}>
+                    <Stack
+                      direction="row"
+                      spacing={4}
+                      sx={{ alignItems: 'center' }}
+                    >
                       <Box>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Circular Progress</Typography>
-                        <CircularProgress variant="determinate" value={65} size={36} thickness={4.5} />
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                        >
+                          Circular Progress
+                        </Typography>
+                        <CircularProgress
+                          variant="determinate"
+                          value={65}
+                          size={36}
+                          thickness={4.5}
+                        />
                       </Box>
                       <Box sx={{ flexGrow: 1 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>Indeterminate Status</Typography>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', mb: 1, fontWeight: 500 }}
+                        >
+                          Indeterminate Status
+                        </Typography>
                         <LinearProgress sx={{ height: 3, borderRadius: 1.5 }} />
                       </Box>
                     </Stack>
@@ -612,7 +1164,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Card Components
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -621,15 +1176,59 @@ export const ExtendedShowcase: Story = {
                   </Box>
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
                   <Stack direction="row" spacing={2}>
-                    <Paper variant="outlined" sx={{ p: 2, flex: 1, borderRadius: 1.5, boxShadow: 'none' }}>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>Card Title</Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', my: 1, lineHeight: 1.4 }}>Supporting text description for layout details.</Typography>
-                      <Link href="#" underline="hover" sx={{ fontSize: '0.8125rem', fontWeight: 500 }}>Learn more →</Link>
+                    <Paper
+                      variant="outlined"
+                      sx={{
+                        p: 2,
+                        flex: 1,
+                        borderRadius: 1.5,
+                        boxShadow: 'none',
+                      }}
+                    >
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                        Card Title
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', my: 1, lineHeight: 1.4 }}
+                      >
+                        Supporting text description for layout details.
+                      </Typography>
+                      <Link
+                        href="#"
+                        underline="hover"
+                        sx={{ fontSize: '0.8125rem', fontWeight: 500 }}
+                      >
+                        Learn more →
+                      </Link>
                     </Paper>
-                    <Paper variant="outlined" sx={{ p: 2, flex: 1, borderRadius: 1.5, boxShadow: 'none' }}>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>Card Title</Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', my: 1, lineHeight: 1.4 }}>Supporting text description for layout details.</Typography>
-                      <Link href="#" underline="hover" sx={{ fontSize: '0.8125rem', fontWeight: 500 }}>Learn more →</Link>
+                    <Paper
+                      variant="outlined"
+                      sx={{
+                        p: 2,
+                        flex: 1,
+                        borderRadius: 1.5,
+                        boxShadow: 'none',
+                      }}
+                    >
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                        Card Title
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', my: 1, lineHeight: 1.4 }}
+                      >
+                        Supporting text description for layout details.
+                      </Typography>
+                      <Link
+                        href="#"
+                        underline="hover"
+                        sx={{ fontSize: '0.8125rem', fontWeight: 500 }}
+                      >
+                        Learn more →
+                      </Link>
                     </Paper>
                   </Stack>
                 </CardContent>
@@ -639,7 +1238,10 @@ export const ExtendedShowcase: Story = {
               <Card variant="outlined">
                 <CardContent sx={{ p: 3 }}>
                   <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, lineHeight: 1.2 }}
+                    >
                       Dialog / Modal
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -647,14 +1249,50 @@ export const ExtendedShowcase: Story = {
                     </Typography>
                   </Box>
                   <Divider sx={{ my: 1.5, opacity: 0.6 }} />
-                  <Paper variant="outlined" sx={{ borderRadius: 2, p: 2.5, bgcolor: isDark ? 'rgba(45, 45, 45, 0.4)' : '#ffffff', boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)' }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>Confirm Action</Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.5 }}>
-                      This is a Windows 11 Fluent style message box dialog. To verify your intent, please select OK to proceed.
+                  <Paper
+                    variant="outlined"
+                    sx={{
+                      borderRadius: 2,
+                      p: 2.5,
+                      bgcolor: isDark ? 'rgba(45, 45, 45, 0.4)' : '#ffffff',
+                      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)',
+                    }}
+                  >
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ fontWeight: 600, mb: 1 }}
+                    >
+                      Confirm Action
                     </Typography>
-                    <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'flex-end' }}>
-                      <Button size="small" variant="outlined" color="secondary" sx={{ px: 2 }}>Cancel</Button>
-                      <Button size="small" variant="contained" color="primary" sx={{ px: 2.5 }}>OK</Button>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mb: 3, lineHeight: 1.5 }}
+                    >
+                      This is a Windows 11 Fluent style message box dialog. To
+                      verify your intent, please select OK to proceed.
+                    </Typography>
+                    <Stack
+                      direction="row"
+                      spacing={1.5}
+                      sx={{ justifyContent: 'flex-end' }}
+                    >
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        color="secondary"
+                        sx={{ px: 2 }}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="contained"
+                        color="primary"
+                        sx={{ px: 2.5 }}
+                      >
+                        OK
+                      </Button>
                     </Stack>
                   </Paper>
                 </CardContent>

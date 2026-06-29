@@ -2,7 +2,9 @@ import { createTheme, ThemeOptions } from '@mui/material/styles';
 import { lightPalette } from './light';
 import { darkPalette } from './dark';
 
-const getSharedComponents = (mode: 'light' | 'dark'): ThemeOptions['components'] => ({
+const getSharedComponents = (
+  mode: 'light' | 'dark'
+): ThemeOptions['components'] => ({
   MuiButton: {
     styleOverrides: {
       root: {
@@ -22,12 +24,14 @@ const getSharedComponents = (mode: 'light' | 'dark'): ThemeOptions['components']
     styleOverrides: {
       root: {
         borderRadius: 8,
-        boxShadow: mode === 'light' 
-          ? '0 4px 12px rgba(0, 0, 0, 0.04)' 
-          : '0 4px 12px rgba(0, 0, 0, 0.25)',
-        border: mode === 'light' 
-          ? '1px solid rgba(0, 0, 0, 0.06)' 
-          : '1px solid rgba(255, 255, 255, 0.08)',
+        boxShadow:
+          mode === 'light'
+            ? '0 4px 12px rgba(0, 0, 0, 0.04)'
+            : '0 4px 12px rgba(0, 0, 0, 0.25)',
+        border:
+          mode === 'light'
+            ? '1px solid rgba(0, 0, 0, 0.06)'
+            : '1px solid rgba(255, 255, 255, 0.08)',
       },
     },
   },
@@ -35,12 +39,14 @@ const getSharedComponents = (mode: 'light' | 'dark'): ThemeOptions['components']
     styleOverrides: {
       root: {
         borderRadius: 8,
-        boxShadow: mode === 'light' 
-          ? '0 4px 12px rgba(0, 0, 0, 0.04)' 
-          : '0 4px 12px rgba(0, 0, 0, 0.25)',
-        border: mode === 'light' 
-          ? '1px solid rgba(0, 0, 0, 0.06)' 
-          : '1px solid rgba(255, 255, 255, 0.08)',
+        boxShadow:
+          mode === 'light'
+            ? '0 4px 12px rgba(0, 0, 0, 0.04)'
+            : '0 4px 12px rgba(0, 0, 0, 0.25)',
+        border:
+          mode === 'light'
+            ? '1px solid rgba(0, 0, 0, 0.06)'
+            : '1px solid rgba(255, 255, 255, 0.08)',
       },
     },
   },
@@ -51,32 +57,56 @@ const getSharedComponents = (mode: 'light' | 'dark'): ThemeOptions['components']
         border: '1px solid transparent',
         // Info
         '&.MuiAlert-outlinedInfo, &.MuiAlert-standardInfo': {
-          backgroundColor: theme.palette.mode === 'light' ? 'rgba(0, 103, 192, 0.05)' : 'rgba(96, 205, 255, 0.1)',
-          borderColor: theme.palette.mode === 'light' ? 'rgba(0, 103, 192, 0.2)' : 'rgba(96, 205, 255, 0.3)',
+          backgroundColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(0, 103, 192, 0.05)'
+              : 'rgba(96, 205, 255, 0.1)',
+          borderColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(0, 103, 192, 0.2)'
+              : 'rgba(96, 205, 255, 0.3)',
           borderStyle: 'solid',
           borderWidth: 1,
           color: theme.palette.mode === 'light' ? '#0067c0' : '#60cdff',
         },
         // Success
         '&.MuiAlert-outlinedSuccess, &.MuiAlert-standardSuccess': {
-          backgroundColor: theme.palette.mode === 'light' ? 'rgba(46, 125, 50, 0.05)' : 'rgba(129, 199, 132, 0.1)',
-          borderColor: theme.palette.mode === 'light' ? 'rgba(46, 125, 50, 0.2)' : 'rgba(129, 199, 132, 0.3)',
+          backgroundColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(46, 125, 50, 0.05)'
+              : 'rgba(129, 199, 132, 0.1)',
+          borderColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(46, 125, 50, 0.2)'
+              : 'rgba(129, 199, 132, 0.3)',
           borderStyle: 'solid',
           borderWidth: 1,
           color: theme.palette.mode === 'light' ? '#2e7d32' : '#81c784',
         },
         // Warning
         '&.MuiAlert-outlinedWarning, &.MuiAlert-standardWarning': {
-          backgroundColor: theme.palette.mode === 'light' ? 'rgba(237, 108, 2, 0.05)' : 'rgba(255, 183, 77, 0.1)',
-          borderColor: theme.palette.mode === 'light' ? 'rgba(237, 108, 2, 0.2)' : 'rgba(255, 183, 77, 0.3)',
+          backgroundColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(237, 108, 2, 0.05)'
+              : 'rgba(255, 183, 77, 0.1)',
+          borderColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(237, 108, 2, 0.2)'
+              : 'rgba(255, 183, 77, 0.3)',
           borderStyle: 'solid',
           borderWidth: 1,
           color: theme.palette.mode === 'light' ? '#ed6c02' : '#ffb74d',
         },
         // Error
         '&.MuiAlert-outlinedError, &.MuiAlert-standardError': {
-          backgroundColor: theme.palette.mode === 'light' ? 'rgba(211, 47, 47, 0.05)' : 'rgba(244, 67, 54, 0.1)',
-          borderColor: theme.palette.mode === 'light' ? 'rgba(211, 47, 47, 0.2)' : 'rgba(244, 67, 54, 0.3)',
+          backgroundColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(211, 47, 47, 0.05)'
+              : 'rgba(244, 67, 54, 0.1)',
+          borderColor:
+            theme.palette.mode === 'light'
+              ? 'rgba(211, 47, 47, 0.2)'
+              : 'rgba(244, 67, 54, 0.3)',
           borderStyle: 'solid',
           borderWidth: 1,
           color: theme.palette.mode === 'light' ? '#d32f2f' : '#f44336',
@@ -91,9 +121,15 @@ const getSharedComponents = (mode: 'light' | 'dark'): ThemeOptions['components']
         margin: '2px 4px',
         position: 'relative',
         '&.Mui-selected': {
-          backgroundColor: mode === 'light' ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.06)',
+          backgroundColor:
+            mode === 'light'
+              ? 'rgba(0, 0, 0, 0.04)'
+              : 'rgba(255, 255, 255, 0.06)',
           '&:hover': {
-            backgroundColor: mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)',
+            backgroundColor:
+              mode === 'light'
+                ? 'rgba(0, 0, 0, 0.06)'
+                : 'rgba(255, 255, 255, 0.08)',
           },
           '&::before': {
             content: '""',
@@ -116,14 +152,23 @@ const getSharedComponents = (mode: 'light' | 'dark'): ThemeOptions['components']
         position: 'relative',
         backgroundColor: mode === 'light' ? '#ffffff' : '#2d2d2d',
         '& .MuiOutlinedInput-notchedOutline': {
-          borderColor: mode === 'light' ? 'rgba(0, 0, 0, 0.12)' : 'rgba(255, 255, 255, 0.12)',
+          borderColor:
+            mode === 'light'
+              ? 'rgba(0, 0, 0, 0.12)'
+              : 'rgba(255, 255, 255, 0.12)',
           borderWidth: 1,
         },
         '&:hover .MuiOutlinedInput-notchedOutline': {
-          borderColor: mode === 'light' ? 'rgba(0, 0, 0, 0.18)' : 'rgba(255, 255, 255, 0.2)',
+          borderColor:
+            mode === 'light'
+              ? 'rgba(0, 0, 0, 0.18)'
+              : 'rgba(255, 255, 255, 0.2)',
         },
         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-          borderColor: mode === 'light' ? 'rgba(0, 0, 0, 0.12)' : 'rgba(255, 255, 255, 0.12)',
+          borderColor:
+            mode === 'light'
+              ? 'rgba(0, 0, 0, 0.12)'
+              : 'rgba(255, 255, 255, 0.12)',
           borderWidth: 1,
         },
         '&::after': {

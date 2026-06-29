@@ -23,5 +23,26 @@
       "light": "Light Mode",
       "dark": "Dark Mode"
     }
+  },
+  "login": {
+    "brandName": "Ebolt",
+    "title": "Sign in with email",
+    "subtitle": "Make a new doc to bring your words, data, and teams together. For free",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password",
+    "forgotPassword": "Forgot password?",
+    "getStarted": "Get Started",
+    "pleaseWait": "Please wait...",
+    "orSignInWith": "Or sign in with",
+    "errors": {
+      "fillFields": "Please fill in all fields",
+      "connectionFailed": "Connection failed. Please try again."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcomeUser": "Welcome back, {{email}}! This is your secure dashboard landing.",
+    "welcomeDefault": "Welcome back, User! This is your secure dashboard landing.",
+    "logout": "Logout"
   }
 }

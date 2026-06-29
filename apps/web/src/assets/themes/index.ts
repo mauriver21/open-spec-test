@@ -5,8 +5,8 @@ import { win11LightTheme, win11DarkTheme } from './win11';
 import { tahoeLightTheme, tahoeDarkTheme } from './tahoe';
 import { Theme } from '@mui/material/styles';
 
-export type ThemeType = 'default' | 'ocean' | 'sunset' | 'win11' | 'tahoe';
-export type ThemeMode = 'light' | 'dark';
+import { ThemeType } from '@/interfaces/ThemeType';
+import { ThemeMode } from '@/interfaces/ThemeMode';
 
 export const themes: Record<ThemeType, Record<ThemeMode, Theme>> = {
   default: {
