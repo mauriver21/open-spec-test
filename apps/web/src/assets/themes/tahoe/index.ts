@@ -1,10 +1,12 @@
 import { createTheme, ThemeOptions } from '@mui/material/styles';
 import { lightPalette } from './light';
 import { darkPalette } from './dark';
+import { autofillComponentOverrides } from '../autofillOverride';
 
 const getSharedComponents = (
   mode: 'light' | 'dark'
 ): ThemeOptions['components'] => ({
+  ...autofillComponentOverrides,
   MuiButton: {
     styleOverrides: {
       root: {

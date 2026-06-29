@@ -21,7 +21,7 @@ const storageEngine =
 const persistConfig: PersistConfig<RootState> = {
   key: 'root',
   storage: storageEngine,
-  whitelist: ['authState', 'appState'],
+  whitelist: ['authState'],
 };
 
 const persistedReducer = (

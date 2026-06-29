@@ -27,6 +27,7 @@
       "@/contexts/*": ["src/contexts/*"],
       "@/hocs/*": ["src/hocs/*"],
       "@/hooks/*": ["src/hooks/*"],
+      "@/form-schemas/*": ["src/form-schemas/*"],
       "@/interfaces/*": ["src/interfaces/*"],
       "@/i18n/*": ["src/i18n/*"],
       "@/layouts/*": ["src/layouts/*"],

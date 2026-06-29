@@ -36,7 +36,11 @@
     "orSignInWith": "Or sign in with",
     "errors": {
       "fillFields": "Please fill in all fields",
-      "connectionFailed": "Connection failed. Please try again."
+      "connectionFailed": "Connection failed. Please try again.",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Please enter a valid email address",
+      "passwordRequired": "Password is required",
+      "passwordLength": "Password must be at least 6 characters"
     }
   },
   "dashboard": {

@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeProvider } from './index';
 import { RootState } from '@/states';
-import { useTheme } from '@mui/material/styles';
+import { useTheme, alpha } from '@mui/material/styles';
+import { EboltIcon } from '@/assets/icons/EboltIcon';
+import { SignInIcon } from '@/assets/icons/SignInIcon';
+import { EmailIcon } from '@/assets/icons/EmailIcon';
+import { LockIcon } from '@/assets/icons/LockIcon';
+import { EyeIcon } from '@/assets/icons/EyeIcon';
+import { EyeOffIcon } from '@/assets/icons/EyeOffIcon';
 import { useSelector } from 'react-redux';
 import {
   Box,
@@ -1299,6 +1305,75 @@ export const ExtendedShowcase: Story = {
               </Card>
             </Stack>
           </Grid>
+        </Grid>
+      </Box>
+    );
+  },
+};
+
+export const IconShowcase: Story = {
+  render: () => {
+    const icons = [
+      { name: 'EboltIcon', component: EboltIcon },
+      { name: 'SignInIcon', component: SignInIcon },
+      { name: 'EmailIcon', component: EmailIcon },
+      { name: 'LockIcon', component: LockIcon },
+      { name: 'EyeIcon', component: EyeIcon },
+      { name: 'EyeOffIcon', component: EyeOffIcon },
+    ];
+
+    return (
+      <Box sx={{ p: 4, maxWidth: 800, mx: 'auto' }}>
+        <Typography
+          variant="h3"
+          component="h1"
+          gutterBottom
+          sx={{ fontWeight: 'bold' }}
+        >
+          Icon Showcase
+        </Typography>
+        <Typography variant="subtitle1" color="text.secondary" gutterBottom>
+          A catalog of custom React SVG components rendered with active theme
+          colors.
+        </Typography>
+
+        <Divider sx={{ my: 3 }} />
+
+        <Grid container spacing={3}>
+          {icons.map(({ name, component: Icon }) => (
+            <Grid size={{ xs: 6, sm: 4, md: 3 }} key={name}>
+              <Card
+                variant="outlined"
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  p: 3,
+                  borderRadius: 2,
+                  textAlign: 'center',
+                }}
+              >
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: 48,
+                    height: 48,
+                    borderRadius: '50%',
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.1),
+                    color: 'primary.main',
+                    mb: 2,
+                  }}
+                >
+                  <Icon width={24} height={24} />
+                </Box>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {name}
+                </Typography>
+              </Card>
+            </Grid>
+          ))}
         </Grid>
       </Box>
     );

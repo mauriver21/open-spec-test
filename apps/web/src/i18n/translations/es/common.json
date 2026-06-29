@@ -36,7 +36,11 @@
     "orSignInWith": "O iniciar sesión con",
     "errors": {
       "fillFields": "Por favor complete todos los campos",
-      "connectionFailed": "Error de conexión. Por favor intente de nuevo."
+      "connectionFailed": "Error de conexión. Por favor intente de nuevo.",
+      "emailRequired": "El correo electrónico es requerido",
+      "invalidEmail": "Por favor ingrese un correo electrónico válido",
+      "passwordRequired": "La contraseña es requerida",
+      "passwordLength": "La contraseña debe tener al menos 6 caracteres"
     }
   },
   "dashboard": {

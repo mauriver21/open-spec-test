@@ -1,17 +1,12 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { ThemeType } from '@/interfaces/ThemeType';
 import { ThemeMode } from '@/interfaces/ThemeMode';
-
-export interface AppState {
-  selectedLang: string;
-  theme: ThemeType;
-  mode: ThemeMode;
-}
+import { AppState } from '@/interfaces/AppState';
 
 const initialState: AppState = {
   selectedLang: 'en',
-  theme: 'default',
-  mode: 'light',
+  theme: 'tahoe',
+  mode: 'dark',
 };
 
 const appSlice = createSlice({

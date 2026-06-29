@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { I18nProvider } from '@/components/I18nProvider';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import { store, persistor } from '@/store';
 import { App } from './App';
 import * as resources from '@/i18n/translations';
@@ -19,9 +20,11 @@ const bootstrap = async () => {
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <I18nProvider resources={resources}>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
+          <ThemeProvider>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </ThemeProvider>
         </I18nProvider>
       </PersistGate>
     </Provider>

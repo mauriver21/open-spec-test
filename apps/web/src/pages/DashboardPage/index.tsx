@@ -34,7 +34,8 @@ export const DashboardPage: React.FC = () => {
         sx={{
           p: 4,
           borderRadius: '16px',
-          boxShadow: (theme) => `0 8px 30px ${alpha(theme.palette.common.black, 0.05)}`,
+          boxShadow: (theme) =>
+            `0 8px 30px ${alpha(theme.palette.common.black, 0.05)}`,
         }}
       >
         <CardContent sx={{ textAlign: 'center' }}>

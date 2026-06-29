@@ -1,11 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { User } from '@/interfaces/User';
-
-export interface AuthState {
-  isAuthenticated: boolean;
-  user: User | null;
-  token: string | null;
-}
+import { AuthState } from '@/interfaces/AuthState';
 
 const initialState: AuthState = {
   isAuthenticated: false,
